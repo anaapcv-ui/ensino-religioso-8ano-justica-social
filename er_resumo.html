@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📌 Resumo — Ensino Religioso 8º ano | Mural da Fraternidade</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#2f3a72; --indigo-d:#1f2750;
+  --terra:#c0563a; --terra-d:#8f3d28;
+  --ocre:#e0a43b; --ocre-d:#b47f22;
+  --creme:#f7ecdc; --carta:#fffaf1; --borda:#ecdcc4;
+  --verde:#3f7d54; --verde-d:#2c5a3c;
+  --texto:#2a2216; --texto2:#5b4d38; --texto3:#8c7a5f;
+  --sombra:0 5px 18px rgba(47,58,114,.16); --raio:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;color:var(--texto);min-height:100vh;line-height:1.6;
+  background:radial-gradient(circle at 14% 8%,rgba(224,164,59,.20),transparent 42%),
+            radial-gradient(circle at 86% 16%,rgba(192,86,58,.18),transparent 44%),
+            radial-gradient(circle at 50% 94%,rgba(47,58,114,.22),transparent 52%),
+            linear-gradient(160deg,#243063,#2f3a72 55%,#1f2750);background-attachment:fixed;}
+.header{background:linear-gradient(135deg,var(--indigo-d),var(--terra) 60%,var(--ocre));color:#fff;padding:28px 20px;text-align:center;position:relative;border-bottom:6px solid var(--ocre-d);}
+.header::before{content:'';position:absolute;inset:0;opacity:.15;background:repeating-linear-gradient(60deg,#000 0 2px,transparent 2px 22px);}
+.header-badge{position:relative;display:inline-block;background:rgba(0,0,0,.26);font-size:12px;font-weight:800;padding:5px 14px;border-radius:20px;letter-spacing:1.5px;margin-bottom:10px;border:1px solid rgba(255,255,255,.4);}
+.header h1{position:relative;font-family:'Fraunces',serif;font-weight:900;font-size:25px;text-shadow:0 2px 6px rgba(0,0,0,.45);margin-bottom:5px;}
+.header p{position:relative;font-size:14px;opacity:.95;}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px;}
+.painel{background:rgba(31,39,80,.6);border:1px solid rgba(255,255,255,.16);color:#f7ecdc;border-radius:var(--raio);padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;backdrop-filter:blur(6px);}
+.painel-status{font-size:12.5px;} .painel-status b{color:var(--ocre);}
+.painel-botoes{display:flex;gap:6px;flex-wrap:wrap;}
+.btn-ctrl{background:rgba(255,255,255,.15);color:#f7ecdc;border:none;font-family:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;}
+.btn-ctrl:hover{background:rgba(255,255,255,.3);} .btn-ctrl.perigo{background:rgba(192,86,58,.7);}
+.input-file{display:none;}
+.progresso{background:rgba(247,236,220,.97);border-radius:var(--raio);padding:14px 18px;margin-bottom:20px;box-shadow:var(--sombra);}
+.prog-label{font-family:'Fraunces',serif;font-weight:700;color:var(--terra-d);font-size:15px;margin-bottom:8px;text-align:center;}
+.prog-track{height:12px;background:#e9dcc4;border-radius:8px;overflow:hidden;border:1px solid #dcc9a9;}
+.prog-bar{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--indigo),var(--terra),var(--ocre));transition:width .5s;}
+.intro{background:var(--carta);border-radius:var(--raio);padding:18px 22px;margin-bottom:22px;box-shadow:var(--sombra);border-top:6px solid var(--terra);}
+.intro h2{font-family:'Fraunces',serif;color:var(--terra-d);font-size:18px;margin-bottom:8px;}
+.intro p{font-size:14.5px;color:var(--texto2);margin-bottom:6px;}
+.intro b{color:var(--indigo);}
+.secao-titulo{font-family:'Fraunces',serif;color:#fff;font-size:19px;margin:26px 0 14px;padding-left:12px;border-left:5px solid var(--ocre);text-shadow:0 1px 4px rgba(0,0,0,.4);}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.flip{background:transparent;height:210px;perspective:1200px;cursor:pointer;}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;}
+.flip.virado .flip-in{transform:rotateY(180deg);}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:16px;display:flex;flex-direction:column;box-shadow:var(--sombra);border:1px solid var(--borda);overflow:auto;}
+.frente{background:var(--carta);}
+.frente .cat{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--texto3);margin-bottom:6px;}
+.frente .titulo{font-family:'Fraunces',serif;font-size:17px;color:var(--terra-d);margin-bottom:8px;}
+.frente .dica{font-size:13px;color:var(--texto2);}
+.frente .toque{margin-top:auto;font-size:11.5px;color:var(--ocre-d);font-weight:700;}
+.verso{background:linear-gradient(140deg,#fff6ea,#ffedd8);transform:rotateY(180deg);}
+.verso .txt{font-size:13.5px;color:var(--texto);}
+.verso .txt b{color:var(--terra-d);}
+.verso .marca{margin-top:auto;font-size:11px;color:var(--indigo);font-weight:700;}
+.card-check{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--texto2);}
+.postit{background:#fff3b0;border-radius:6px;padding:14px 16px;margin:18px 0;box-shadow:2px 4px 12px rgba(0,0,0,.18);transform:rotate(-1deg);border:1px solid #ecd97a;color:#5a4a10;font-size:14px;}
+.postit b{color:#8a6d00;}
+.tabela-box{background:var(--carta);border-radius:var(--raio);padding:6px;box-shadow:var(--sombra);overflow:auto;margin:6px 0;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px;}
+th{background:var(--indigo-d);color:#fff;padding:10px;text-align:left;font-family:'Fraunces',serif;font-size:13px;}
+td{padding:9px 10px;border-bottom:1px solid var(--borda);color:var(--texto2);vertical-align:top;}
+tr:nth-child(even) td{background:#fbf3e6;}
+td b{color:var(--terra-d);}
+.pegadinhas{background:#fff2ec;border:2px solid var(--terra);border-radius:14px;padding:18px 20px;margin:22px 0;}
+.pegadinhas h3{color:var(--terra-d);font-family:'Fraunces',serif;font-size:17px;margin-bottom:11px;}
+.pegadinhas ul{list-style:none;}
+.pegadinhas li{font-size:13.8px;color:var(--texto);padding:8px 0 8px 26px;position:relative;border-bottom:1px dashed #f0cfc0;}
+.pegadinhas li:last-child{border-bottom:none;}
+.pegadinhas li::before{content:'⚠️';position:absolute;left:0;top:7px;}
+.pegadinhas b{color:var(--terra-d);}
+.glossario{background:var(--carta);border-radius:var(--raio);padding:18px 22px;box-shadow:var(--sombra);margin:22px 0;border-top:5px solid var(--indigo);}
+.glossario h3{font-family:'Fraunces',serif;color:var(--indigo);font-size:17px;margin-bottom:12px;}
+.gloss-item{padding:8px 0;border-bottom:1px dashed var(--borda);font-size:14px;color:var(--texto2);}
+.gloss-item:last-child{border-bottom:none;}
+.gloss-item b{color:var(--terra-d);}
+.rodape{text-align:center;font-size:12.5px;color:rgba(247,236,220,.66);margin-top:26px;font-style:italic;}
+@media(max-width:600px){.header h1{font-size:20px;}.wrap{padding:14px 12px 50px;}.flip{height:230px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">ENSINO RELIGIOSO · 8º ANO · RESUMO</div>
+  <h1>📌 Mural da Fraternidade</h1>
+  <p>Resumo interativo · A busca pela justiça social nas tradições religiosas</p>
+</div>
+
+<div class="wrap">
+  <div class="painel">
+    <div class="painel-status">💾 Salvo: <b id="ultimoSalvo">ainda não</b></div>
+    <div class="painel-botoes">
+      <button class="btn-ctrl" id="btnExportar">📥 Exportar</button>
+      <button class="btn-ctrl" id="btnImportarTrigger">📤 Importar</button>
+      <input type="file" id="btnImportar" class="input-file" accept=".json">
+      <button class="btn-ctrl perigo" id="btnZerar">🗑️ Zerar</button>
+    </div>
+  </div>
+
+  <div class="progresso">
+    <div class="prog-label" id="progLabel">Cartões estudados: 0 de 13</div>
+    <div class="prog-track"><div class="prog-bar" id="progBar"></div></div>
+  </div>
+
+  <div class="intro">
+    <h2>Como usar este resumo 🎨</h2>
+    <p>Cada <b>cartão</b> tem uma pergunta na frente. <b>Toque/clique</b> para virar e ver a resposta. Marque <b>"já estudei"</b> para acompanhar a barra de progresso.</p>
+    <p>No fim, tem uma <b>tabela das tradições</b>, os <b>post-its</b> de dica, a caixa de <b>pegadinhas</b> e o <b>glossário</b>. 💛</p>
+  </div>
+
+  <div class="secao-titulo">🧭 Salão 1 — As bases da justiça social</div>
+  <div class="cards" id="s1"></div>
+
+  <div class="postit">💛 <b>Dica de ouro:</b> a palavra-chave da Unidade é <b>DIGNIDADE</b>. Se a pergunta for "por que ajudar quem precisa?", a resposta certa quase sempre fala em <b>dignidade</b> e <b>dever de justiça</b> (não em "favor" ou "caridade").</div>
+
+  <div class="secao-titulo">🕌 Salão 2 — As tradições religiosas e a justiça</div>
+  <div class="cards" id="s2"></div>
+
+  <div class="postit">💛 <b>Não caia na pegadinha:</b> cada tradição tem seu "termo-chave": <b>budismo → karma / senso ético natural</b>; <b>islamismo → Deus é justo / condena o terrorismo</b>; <b>judaísmo → tzedaká (justiça, não caridade)</b>.</div>
+
+  <div class="secao-titulo">🤝 Salão 3 — Experiências e políticas públicas</div>
+  <div class="cards" id="s3"></div>
+
+  <div class="secao-titulo">📊 Tabela das tradições (compare rapidinho)</div>
+  <div class="tabela-box">
+    <table>
+      <tr><th>Tradição / tema</th><th>Termo-chave</th><th>Ideia principal</th><th>Nome / lugar</th></tr>
+      <tr><td><b>Budismo</b></td><td>Senso ético natural · karma</td><td>Justiça brota no coração; superar o egocentrismo</td><td>Monge Mokugen Roshi · Templo Zen das Alterosas (BH)</td></tr>
+      <tr><td><b>Islamismo</b></td><td>Deus é justo</td><td>Opor-se à injustiça; condena o terrorismo</td><td>Centro Islâmico no Brasil · protesto contra islamofobia</td></tr>
+      <tr><td><b>Judaísmo</b></td><td>Tzedaká = justiça</td><td>Alimentar e abrigar é dever de justiça (restituir a dignidade)</td><td>Henry Sobel · Iom Mitzvah (Porto Alegre)</td></tr>
+      <tr><td><b>Cristã (católica)</b></td><td>Campanha da Fraternidade</td><td>Ver, julgar e agir; sensibilizar a sociedade</td><td>Cáritas Brasileira · 1961 / 1ª em 1962 (Natal-RN)</td></tr>
+      <tr><td><b>Filosofia</b></td><td>Ética comunitária</td><td>Pobreza vem da injustiça (não é "Deus quis assim")</td><td>Enrique Dussel</td></tr>
+      <tr><td><b>História</b></td><td>Justa entre as Nações</td><td>Salvou judeus do nazismo ("Anjo de Hamburgo")</td><td>Aracy de Carvalho (1908-2011)</td></tr>
+    </table>
+  </div>
+
+  <div class="pegadinhas">
+    <h3>⚠️ Pegadinhas para revisar antes da prova</h3>
+    <ul>
+      <li><b>Justiça ≠ caridade:</b> no judaísmo (tzedaká) e nas tradições, ajudar quem precisa é <b>dever de justiça</b>, não favor.</li>
+      <li><b>Dussel:</b> a pobreza vem da <b>injustiça</b>; ele critica a "teologia da resignação" ("Deus quis assim"). O pobre <b>não</b> é culpado.</li>
+      <li><b>Islamismo ≠ terrorismo!</b> O Centro Islâmico no Brasil <b>condena</b> o terrorismo. A foto é contra a <b>islamofobia</b>.</li>
+      <li><b>Campanha da Fraternidade:</b> criada em <b>1961</b>; 1ª campanha em <b>1962</b>, em <b>Natal (RN)</b>. Método: <b>ver, julgar e agir</b>.</li>
+      <li><b>Lemas:</b> 2016 = "Casa comum, nossa responsabilidade"; 2021 = "Cristo é a nossa paz"; 2019 = "Fraternidade e políticas públicas".</li>
+      <li><b>Políticas públicas</b> não são só o governo: envolvem a relação com a sociedade, garantindo direitos da <b>Constituição</b>.</li>
+    </ul>
+  </div>
+
+  <div class="glossario">
+    <h3>📖 Glossário (palavras difíceis)</h3>
+    <div class="gloss-item"><b>Dignidade humana:</b> o valor que toda pessoa tem só por ser pessoa; deve ser respeitado sempre.</div>
+    <div class="gloss-item"><b>Solidariedade:</b> ajudar e se importar com o outro, especialmente quem mais precisa.</div>
+    <div class="gloss-item"><b>Tzedaká (zedacá):</b> palavra hebraica que significa <b>justiça social</b> (no judaísmo).</div>
+    <div class="gloss-item"><b>Karma:</b> no budismo, a lei de causa e efeito — "colhemos o que plantamos".</div>
+    <div class="gloss-item"><b>Egocentrismo:</b> pensar só em si mesmo; o budismo diz que a justiça pede superá-lo.</div>
+    <div class="gloss-item"><b>Equânime:</b> justo com todos, sem favorecer ninguém.</div>
+    <div class="gloss-item"><b>Islamofobia:</b> preconceito e discriminação contra o islã e os muçulmanos.</div>
+    <div class="gloss-item"><b>Resignação:</b> aceitar algo (como a injustiça) sem reagir. Dussel critica a "teologia da resignação".</div>
+    <div class="gloss-item"><b>Restituir:</b> devolver algo a alguém — no caso, devolver a dignidade à pessoa.</div>
+    <div class="gloss-item"><b>Quaresma:</b> período de 40 dias antes da Páscoa, em que acontece a Campanha da Fraternidade.</div>
+    <div class="gloss-item"><b>Cáritas Brasileira:</b> entidade da Igreja católica que promove ação social e organiza a Campanha da Fraternidade.</div>
+    <div class="gloss-item"><b>Políticas públicas:</b> ações do Estado (com a sociedade) para garantir direitos e vida digna, previstos na Constituição.</div>
+  </div>
+
+  <div class="rodape">Kit de estudos feito com carinho · Ensino Religioso 8º ano · Mural da Fraternidade</div>
+</div>
+
+<script>
+const STORAGE_KEY="er8_mural_resumo_v1";
+const CARDS={
+ s1:[
+  {cat:"Ideia central",titulo:"O que é justiça social nas tradições religiosas?",dica:"Duas palavras-chave...",verso:"É a justiça pautada na <b>dignidade humana</b> e na <b>solidariedade</b>. Cuidar de quem precisa é <b>dever de justiça</b>, não apenas caridade.",marca:"🔑 Dignidade + solidariedade"},
+  {cat:"Para começo de conversa",titulo:"Por que o livro fala de catadores de recicláveis?",dica:"Pense em direitos...",verso:"Para lembrar da <b>dignidade do trabalho</b>: será que têm carteira assinada, direitos trabalhistas e equipamentos de segurança? A justiça começa reconhecendo quem é invisível.",marca:"🔑 Dignidade do trabalho"},
+  {cat:"Filosofia · Dussel",titulo:"O que Enrique Dussel critica?",dica:"'Deus quis assim'...",verso:"Critica a ideia de que o <b>pobre é culpado</b> pela pobreza (a 'teologia da resignação'). Para ele, a pobreza vem da <b>injustiça social</b>, não da vontade de Deus.",marca:"🔑 Ética comunitária: liberta o pobre!"},
+  {cat:"Vocabulário",titulo:"Justiça é o mesmo que caridade?",dica:"Cuidado, é pegadinha!",verso:"<b>Não!</b> Caridade é um favor; <b>justiça</b> é um dever. Nas tradições, alimentar e abrigar quem precisa é <b>dever de justiça</b> (restituir a dignidade).",marca:"🔑 Justiça ≠ caridade"}
+ ],
+ s2:[
+  {cat:"Budismo",titulo:"Como o budismo entende a justiça?",dica:"Nasce no coração...",verso:"É um <b>senso ético natural</b> que brota no coração (monge Mokugen Roshi, Templo Zen das Alterosas, BH). Ligada à <b>lei do karma</b> e a <b>superar o egocentrismo</b>.",marca:"🔑 Karma · senso ético natural"},
+  {cat:"Islamismo",titulo:"O que o islamismo ensina sobre justiça?",dica:"Deus é...",verso:"<b>Deus é justo</b> (equânime). Os fiéis se opõem à injustiça e à opressão. O <b>Centro Islâmico no Brasil condena o terrorismo</b> em todas as formas.",marca:"🔑 Islamismo ≠ terrorismo"},
+  {cat:"Islamismo",titulo:"O que é islamofobia?",dica:"Um preconceito...",verso:"É a <b>discriminação contra o islã e os muçulmanos</b>. A Unidade traz a foto de um protesto contra a islamofobia (Paris, 2025).",marca:"🔑 Contra o preconceito"},
+  {cat:"Judaísmo",titulo:"O que significa 'tzedaká' (zedacá)?",dica:"Palavra hebraica...",verso:"Significa <b>justiça social</b>. Alimentar quem tem fome e abrigar quem não tem casa é <b>dever de justiça</b> (restituir a dignidade). Rabino: Henry Sobel.",marca:"🔑 Tzedaká = justiça"},
+  {cat:"Judaísmo",titulo:"Exemplo prático de tzedaká?",dica:"Uma ação em Porto Alegre...",verso:"A ação <b>Iom Mitzvah</b>, da comunidade/Federação Israelita de <b>Porto Alegre (RS)</b>, com voluntários ajudando quem precisa.",marca:"🔑 Iom Mitzvah"}
+ ],
+ s3:[
+  {cat:"História · Fique sabendo",titulo:"Quem foi Aracy de Carvalho?",dica:"O 'Anjo de Hamburgo'...",verso:"Brasileira que, no consulado de <b>Hamburgo</b>, ajudou muitos <b>judeus a fugir do nazismo</b>. Recebeu o título de <b>Justa entre as Nações</b> (1982).",marca:"🔑 Anjo de Hamburgo"},
+  {cat:"Campanha da Fraternidade",titulo:"Quando e onde começou a Campanha da Fraternidade?",dica:"Datas e cidade...",verso:"Criada em <b>1961</b>; a 1ª campanha foi em <b>1962</b>, em <b>Natal (RN)</b>. Organizada pela <b>Cáritas Brasileira</b>, no tempo da <b>Quaresma</b>.",marca:"🔑 1961 / 1962 · Natal-RN"},
+  {cat:"Campanha da Fraternidade",titulo:"Qual é o método da campanha?",dica:"Três passos...",verso:"<b>Ver, julgar e agir:</b> observar a realidade, refletir sobre ela e transformá-la. Lemas: 2016 'Casa comum...'; 2021 'Cristo é a nossa paz'.",marca:"🔑 Ver–julgar–agir"},
+  {cat:"Políticas públicas",titulo:"O que são políticas públicas? (CF 2019)",dica:"Ações do Estado...",verso:"São <b>ações do Estado</b> e a relação com a sociedade para garantir <b>dignidade, direitos e deveres</b>, previstos na <b>Constituição</b>. Não é só o governo sozinho.",marca:"🔑 Fraternidade e políticas públicas"}
+ ]
+};
+
+let estudados={};let ultimoSalvamento=null;
+const ALL=[].concat(CARDS.s1,CARDS.s2,CARDS.s3);
+const TOTAL=ALL.length;
+
+function salvar(){ultimoSalvamento=new Date().toISOString();
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({estudados,ultimoSalvamento}));}catch(e){}atualizarStatus();}
+function carregar(){try{const r=localStorage.getItem(STORAGE_KEY);if(!r)return;const e=JSON.parse(r);
+  if(e.estudados)estudados=e.estudados;ultimoSalvamento=e.ultimoSalvamento||null;}catch(e){}}
+function atualizarStatus(){const el=document.getElementById('ultimoSalvo');
+  if(ultimoSalvamento){const d=new Date(ultimoSalvamento);el.textContent=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}else el.textContent='ainda não';}
+function atualizarProg(){const feitos=Object.values(estudados).filter(Boolean).length;
+  document.getElementById('progBar').style.width=(feitos/TOTAL*100)+'%';
+  document.getElementById('progLabel').textContent='Cartões estudados: '+feitos+' de '+TOTAL;}
+function montar(secId){const cont=document.getElementById(secId);cont.innerHTML='';
+  CARDS[secId].forEach((c,i)=>{const key=secId+'_'+i;const marc=estudados[key]?'checked':'';
+    const div=document.createElement('div');div.className='flip';
+    div.innerHTML=`<div class="flip-in">
+      <div class="face frente"><div class="cat">${c.cat}</div><div class="titulo">${c.titulo}</div><div class="dica">💭 ${c.dica}</div><div class="toque">👆 toque para virar</div></div>
+      <div class="face verso"><div class="txt">${c.verso}</div><div class="marca">${c.marca}</div>
+        <label class="card-check" onclick="event.stopPropagation()"><input type="checkbox" ${marc} onchange="marcar('${key}',this.checked)"> já estudei</label></div>
+    </div>`;
+    div.querySelector('.flip-in').addEventListener('click',()=>div.classList.toggle('virado'));
+    cont.appendChild(div);});}
+function marcar(key,val){estudados[key]=val;salvar();atualizarProg();}
+document.getElementById('btnExportar').onclick=()=>{const d=localStorage.getItem(STORAGE_KEY)||'{}';const b=new Blob([d],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='resumo_ensino_religioso_progresso.json';a.click();};
+document.getElementById('btnImportarTrigger').onclick=()=>document.getElementById('btnImportar').click();
+document.getElementById('btnImportar').onchange=(ev)=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{localStorage.setItem(STORAGE_KEY,r.result);location.reload();}catch(e){alert('Arquivo inválido.');}};r.readAsText(f);};
+document.getElementById('btnZerar').onclick=()=>{if(confirm('Apagar o progresso do resumo?')){localStorage.removeItem(STORAGE_KEY);location.reload();}};
+
+carregar();atualizarStatus();montar('s1');montar('s2');montar('s3');atualizarProg();
+</script>
+</body>
+</html>

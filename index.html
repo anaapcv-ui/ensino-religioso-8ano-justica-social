@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎨 Mural da Fraternidade — Kit de Estudos Ensino Religioso 8º ano</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito','Segoe UI',sans-serif;color:#f7ecdc;min-height:100vh;padding:20px;line-height:1.55;
+    background:radial-gradient(circle at 14% 8%,rgba(224,164,59,.26),transparent 40%),
+              radial-gradient(circle at 86% 14%,rgba(192,86,58,.24),transparent 42%),
+              radial-gradient(circle at 50% 95%,rgba(47,58,114,.30),transparent 52%),
+              linear-gradient(160deg,#243063,#2f3a72 60%,#1f2750);background-attachment:fixed;}
+  .container{max-width:900px;margin:0 auto;}
+  .capa{background:linear-gradient(135deg,#1f2750 0%,#c0563a 55%,#e0a43b 100%);border:3px solid #1f2750;border-radius:20px;padding:40px 30px;text-align:center;box-shadow:0 0 40px rgba(192,86,58,.5);margin-bottom:25px;position:relative;overflow:hidden;}
+  .capa::before{content:"";position:absolute;inset:0;opacity:.15;background:repeating-linear-gradient(60deg,#000 0 3px,transparent 3px 28px);}
+  .capa .badge-mat{position:relative;display:inline-block;background:rgba(0,0,0,.32);color:#fff;font-size:.8em;font-weight:800;letter-spacing:2px;padding:5px 16px;border-radius:20px;margin-bottom:14px;border:1px solid rgba(255,255,255,.4);}
+  .capa h1{position:relative;font-family:'Fraunces',serif;font-size:2.4em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);margin-bottom:10px;}
+  .capa .sub{position:relative;color:#fdf1e1;font-size:1.12em;margin-bottom:15px;}
+  .capa .narr{position:relative;color:#fff5e0;font-size:1em;font-style:italic;border-top:1px dashed rgba(255,255,255,.5);padding-top:12px;margin-top:12px;}
+  .intro{background:rgba(31,39,80,.7);border:2px solid #e0a43b;border-radius:12px;padding:20px 25px;margin-bottom:25px;backdrop-filter:blur(8px);}
+  .intro h2{font-family:'Fraunces',serif;color:#f2c983;font-size:1.25em;margin-bottom:10px;}
+  .intro p{margin-bottom:8px;}
+  .intro b{color:#ffd28a;}
+  .aviso{background:rgba(224,164,59,.14);border:1.5px dashed #ffd28a;border-radius:10px;padding:14px 18px;margin-bottom:25px;color:#fff1d8;font-size:.95em;}
+  .aviso b{color:#ffd28a;}
+  .materiais{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:30px;}
+  .card-material{background:rgba(31,39,80,.72);border:2.5px solid;border-radius:15px;padding:22px 25px;text-decoration:none;color:#f7ecdc;display:block;transition:all .3s;position:relative;overflow:hidden;backdrop-filter:blur(8px);}
+  .card-material:hover{transform:translateY(-5px);box-shadow:0 8px 30px rgba(192,86,58,.5);}
+  .card-1{border-color:#3f7d54;} .card-1 .card-titulo{color:#8fd2a5;}
+  .card-2{border-color:#c0563a;} .card-2 .card-titulo{color:#f0a48d;}
+  .card-3{border-color:#e0a43b;} .card-3 .card-titulo{color:#ffd98a;}
+  .card-4{border-color:#5f6fc0;} .card-4 .card-titulo{color:#b3befa;}
+  .card-cabecalho{display:flex;align-items:center;gap:15px;margin-bottom:12px;flex-wrap:wrap;}
+  .card-icone{font-size:2.4em;flex-shrink:0;}
+  .card-titulo{font-family:'Fraunces',serif;font-size:1.3em;font-weight:900;margin:0;flex:1;min-width:200px;}
+  .card-etiqueta{background:rgba(255,210,138,.18);color:#ffd28a;padding:4px 12px;border-radius:15px;font-size:.78em;border:1px solid #ffd28a;font-weight:700;flex-shrink:0;}
+  .card-descricao{color:#ece0cc;font-size:.98em;margin-bottom:12px;}
+  .card-info{display:flex;gap:12px;flex-wrap:wrap;font-size:.86em;color:#cfc0a6;}
+  .card-info span{background:rgba(0,0,0,.34);padding:4px 12px;border-radius:12px;border:1px solid rgba(224,164,59,.4);}
+  .card-acessar{margin-top:15px;color:#fff;font-weight:700;text-align:right;}
+  .card-acessar::after{content:" →";margin-left:4px;transition:margin .3s;}
+  .card-material:hover .card-acessar::after{margin-left:12px;}
+  .cronograma{background:rgba(31,39,80,.7);border:2px solid #3f7d54;border-radius:15px;padding:22px 25px;margin-bottom:25px;backdrop-filter:blur(8px);}
+  .cronograma h2{font-family:'Fraunces',serif;color:#8fd2a5;font-size:1.3em;margin-bottom:15px;border-bottom:1px solid #3f7d54;padding-bottom:8px;}
+  .dia{background:rgba(0,0,0,.3);border-radius:10px;padding:14px 18px;margin-bottom:12px;border-left:4px solid #c0563a;}
+  .dia-titulo{color:#f2c983;font-weight:900;font-size:1.05em;margin-bottom:6px;}
+  .dia-conteudo{color:#f7ecdc;font-size:.94em;}
+  .dia-conteudo b{color:#ffd28a;}
+  .dica-mae{background:rgba(192,86,58,.18);border:2px solid #f0a48d;border-radius:15px;padding:20px 25px;margin-bottom:25px;backdrop-filter:blur(8px);}
+  .dica-mae h2{font-family:'Fraunces',serif;color:#f0a48d;font-size:1.25em;margin-bottom:12px;border-bottom:1px solid #c0563a;padding-bottom:8px;}
+  .dica-mae p{color:#fbe0da;margin-bottom:10px;font-size:.94em;}
+  .dica-mae b{color:#ffd28a;}
+  .dica-mae .codigo{display:inline-block;background:rgba(0,0,0,.4);border:1px solid #f0a48d;border-radius:6px;padding:2px 10px;font-family:'Courier New',monospace;color:#ffd28a;font-weight:700;letter-spacing:2px;}
+  .rodape{text-align:center;color:#f2c983;font-style:italic;padding:20px;border-top:1px dashed #c0563a;margin-top:20px;}
+  @media(max-width:600px){.capa h1{font-size:1.6em;}.card-titulo{font-size:1.1em;}.card-icone{font-size:2em;}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="capa">
+    <div class="badge-mat">ENSINO RELIGIOSO · 8º ANO · COLÉGIO SÃO JOSÉ</div>
+    <h1>🎨 Mural da Fraternidade</h1>
+    <div class="sub">Kit de Estudos — A busca pela justiça social nas tradições religiosas</div>
+    <div class="narr">Cada tradição religiosa pinta um painel deste grande mural sobre justiça, dignidade e solidariedade. Siga a ordem dos 4 materiais e arrase na prova! 🖌️</div>
+  </div>
+
+  <div class="intro">
+    <h2>📚 O que cai na prova (Unidade 4)</h2>
+    <p>A prova é sobre <b>a justiça social nas tradições religiosas</b> — a ideia de que cuidar das pessoas é um <b>dever de justiça</b>, baseado na dignidade humana e na solidariedade:</p>
+    <p>🧭 <b>As bases:</b> dignidade e trabalho (catadores de recicláveis); a crítica de <b>Enrique Dussel</b> à ideia de que "o pobre é culpado" ("teologia da resignação").</p>
+    <p>🕌 <b>As tradições:</b> <b>budismo</b> (senso ético natural, karma, superar o egocentrismo); <b>islamismo</b> (Deus é justo, condena o terrorismo, contra a islamofobia); <b>judaísmo</b> (tzedaká = justiça, não caridade; Iom Mitzvah); e <b>Aracy de Carvalho</b> (Anjo de Hamburgo).</p>
+    <p>🤝 <b>Experiências:</b> a <b>Campanha da Fraternidade</b> (1961/1962, Natal-RN, Cáritas, ver–julgar–agir, Quaresma) e as <b>políticas públicas</b> (CF 2019).</p>
+    <p>São <b>4 materiais</b> que se completam. Faça na ordem: 1️⃣ <b>Leitura Guiada</b> (entender), 2️⃣ <b>Quiz</b> (testar), 3️⃣ <b>Resumo</b> (fixar), 4️⃣ <b>Simulado</b> (treinar como na prova).</p>
+  </div>
+
+  <div class="aviso">
+    📅 <b>Data da prova:</b> 04/08. Use o cronograma abaixo a partir de hoje. 💾 <b>Sobre o salvamento:</b> o progresso fica salvo no <b>navegador específico</b> que você está usando (Chrome do celular ≠ Chrome do computador). Para levar o progresso de um aparelho para o outro, use os botões "📥 Exportar" e "📤 Importar" dentro de cada material.
+  </div>
+
+  <div class="materiais">
+
+    <a href="er_leitura_guiada.html" class="card-material card-1">
+      <div class="card-cabecalho">
+        <div class="card-icone">📖</div>
+        <div class="card-titulo">1. Leitura Guiada</div>
+        <div class="card-etiqueta">⭐ COMECE AQUI</div>
+      </div>
+      <div class="card-descricao">
+        9 "painéis" do mural (blocos progressivos), da abertura da Unidade às políticas públicas. Cada painel começa com um dilema do dia a dia, explica o tema em linguagem fácil, traz uma frase-marca e 3 perguntas de resposta livre. O próximo painel só abre depois de concluir o anterior. No fim: 10 pegadinhas + resumo da autoavaliação.
+      </div>
+      <div class="card-info">
+        <span>⏱️ 45-60 min</span><span>🧩 9 painéis</span><span>✏️ Resposta livre</span><span>🔒 Abertura progressiva</span>
+      </div>
+      <div class="card-acessar">Começar a estudar</div>
+    </a>
+
+    <a href="er_quiz.html" class="card-material card-2">
+      <div class="card-cabecalho">
+        <div class="card-icone">🎯</div>
+        <div class="card-titulo">2. Quiz Interativo</div>
+        <div class="card-etiqueta">📝 TESTE-SE</div>
+      </div>
+      <div class="card-descricao">
+        15 perguntas de múltipla escolha sobre todo o conteúdo. Não dá para mudar depois de enviar. O gabarito comentado só aparece com o código <span style="font-family:monospace;color:#ffd28a">MED-XX-YY</span> (que você mostra para a mãe).
+      </div>
+      <div class="card-info">
+        <span>⏱️ 20-30 min</span><span>📝 15 questões</span><span>✅ Múltipla escolha</span><span>🔒 Código MED-XX-YY</span>
+      </div>
+      <div class="card-acessar">Fazer o quiz</div>
+    </a>
+
+    <a href="er_resumo.html" class="card-material card-3">
+      <div class="card-cabecalho">
+        <div class="card-icone">📌</div>
+        <div class="card-titulo">3. Resumo Interativo</div>
+        <div class="card-etiqueta">🧠 FIXE E REVISE</div>
+      </div>
+      <div class="card-descricao">
+        Cartões que viram (flip) para cada tema, organizados em 3 salões (as bases, as tradições e as experiências), com tabela das tradições, post-its de dica, caixa de pegadinhas e glossário. Marque "já estudei" em cada cartão e acompanhe a barra de progresso.
+      </div>
+      <div class="card-info">
+        <span>⏱️ 20-30 min</span><span>🃏 13 cartões</span><span>💛 Dicas + pegadinhas</span><span>📖 Glossário</span>
+      </div>
+      <div class="card-acessar">Abrir o resumo</div>
+    </a>
+
+    <a href="er_simulado.html" class="card-material card-4">
+      <div class="card-cabecalho">
+        <div class="card-icone">📝</div>
+        <div class="card-titulo">4. Simulado Final</div>
+        <div class="card-etiqueta">🏆 TREINO DA PROVA</div>
+      </div>
+      <div class="card-descricao">
+        26 questões no estilo da prova: múltipla escolha + <b>2 de somatório</b> + <b>3 de números romanos</b> + <b>1 discursiva</b>. Faça como se fosse o dia da prova, sem consultar nada. Gabarito comentado (certa em verde, erradas explicadas, resposta-modelo da discursiva) liberado pelo código <span style="font-family:monospace;color:#ffd28a">SIM-XX-YY</span>.
+      </div>
+      <div class="card-info">
+        <span>⏱️ 50-70 min</span><span>📋 26 questões</span><span>🎓 Estilo prova</span><span>🔒 Código SIM-XX-YY</span>
+      </div>
+      <div class="card-acessar">Encarar o simulado</div>
+    </a>
+
+  </div>
+
+  <div class="cronograma">
+    <h2>📅 Plano de estudo (prova em 04/08)</h2>
+    <div class="dia">
+      <div class="dia-titulo">📅 HOJE (02/08) — Entender (~1h)</div>
+      <div class="dia-conteudo">Faça a <b>Leitura Guiada</b> inteira, com calma (os 9 painéis). Responda com suas palavras e marque "Acertei" ou "Preciso revisar". Anote as dúvidas.</div>
+    </div>
+    <div class="dia">
+      <div class="dia-titulo">📅 03/08 (véspera) — Testar e fixar (~1h30)</div>
+      <div class="dia-conteudo">Faça o <b>Quiz</b> (15 questões) e peça à mãe para liberar o gabarito (<b>MED-XX-YY</b>). Releia o que errou. Depois passe pelo <b>Resumo</b>, com atenção aos cartões e pegadinhas dos temas em que errou.</div>
+    </div>
+    <div class="dia">
+      <div class="dia-titulo">📅 03/08 (à noite) — Treinar (~1h)</div>
+      <div class="dia-conteudo">Faça o <b>Simulado</b> completo (26 questões), sem consultar nada, como se fosse a prova. Peça o gabarito à mãe (<b>SIM-XX-YY</b>) e entenda cada erro. Volte ao Resumo nos pontos fracos.</div>
+    </div>
+    <div class="dia">
+      <div class="dia-titulo">🏆 MANHÃ DA PROVA (04/08) — 5-10 min</div>
+      <div class="dia-conteudo">Só uma olhada rápida nas <b>pegadinhas</b>, nos <b>post-its</b> e na <b>tabela das tradições</b> do Resumo. <b>Não estude conteúdo novo!</b> Respire fundo e confie no que estudou. Você consegue! 🎨</div>
+    </div>
+  </div>
+
+  <div class="dica-mae">
+    <h2>👩 Dica para a mãe — Códigos de liberação</h2>
+    <p>O <b>Quiz</b> e o <b>Simulado</b> têm <b>códigos de liberação</b> para acessar o gabarito. Isso evita que a criança veja as respostas antes de tentar de verdade.</p>
+    <p>Quando ela terminar e enviar, aparece um código no topo da tela. Os formatos são:</p>
+    <p style="margin-left:12px">🎯 Quiz: <span class="codigo">MED-XX-YY</span> (XX = número de acertos)<br>
+    📝 Simulado: <span class="codigo">SIM-XX-YY</span> (XX = número de acertos nas questões objetivas)</p>
+    <p>Ela <b>te mostra o código</b>, você <b>digita o mesmo código</b> no campo que aparece, e o gabarito comentado é liberado. As respostas dela ficam travadas — não dá para mudar depois de enviar.</p>
+    <p style="margin-top:10px;font-style:italic;color:#fbc;">💡 <b>Sobre a discursiva do simulado:</b> ela não tem "certo/errado" automático. No gabarito aparece uma <b>resposta-modelo</b> para você comparar com o que a filha escreveu e conversarem juntas.</p>
+  </div>
+
+  <div class="rodape">
+    🎨 Que cada painel deste mural fique na memória e que nenhuma pegadinha te pegue de surpresa. Bons estudos! 🎨
+  </div>
+
+</div>
+</body>
+</html>
